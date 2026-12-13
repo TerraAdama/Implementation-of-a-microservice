@@ -1,9 +1,7 @@
 package com.example.bankaccountservice.entities;
 
 import com.example.bankaccountservice.enums.AccountType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.Date;
@@ -18,8 +16,9 @@ public class Account {
     @Id
     private String id;
     private Date createdAt;
-    private double balance;
+    private Double balance;
     private String currency;
+    @Enumerated(EnumType.STRING)
     private AccountType accountType;
     @ManyToOne
     private Customer customer;

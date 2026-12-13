@@ -14,4 +14,7 @@ public interface AccountMapper {
 
     AccountResponseDTO toDto(Account model);
 
+    List<AccountResponseDTO> toDtos(List<Account> models);
+
+    Account toEntity(AccountRequestDTO dto);
 }

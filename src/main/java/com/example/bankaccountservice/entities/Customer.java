@@ -1,12 +1,15 @@
 package com.example.bankaccountservice.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class Customer {
@@ -16,6 +19,8 @@ public class Customer {
     private Long id;
     private String name;
 
-    @OneToMany(mappedBy = "customer")
+    // Évite la boucle infinie Account -> Customer -> accounts -> ... lors de la sérialisation JSON
+    @OneToMany(mappedBy = "customer", fetch = FetchType.EAGER)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private List<Account> accounts;
 }
